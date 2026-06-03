@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Meta Tags -->
+    <title>ImagiFlow AI - Create Stunning AI Images & Digital Art Instantly</title>
+    <meta name="description" content="Generate ultra-high-definition, photorealistic images from text prompts in seconds. ImagiFlow AI is the premier creative suite for designers, artists, and teams.">
+    <meta name="keywords" content="AI image generator, text to image, AI art generator, digital art, photorealistic AI, design suite, ImagiFlow">
+    <meta name="author" content="ImagiFlow AI">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="ImagiFlow AI - Create Stunning AI Images Instantly">
+    <meta property="og:description" content="Generate photorealistic images and digital art from text prompts in seconds. Try ImagiFlow AI for free today.">
+    <meta property="og:image" content="assets/cyberpunk.png">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="ImagiFlow AI - Create Stunning AI Images Instantly">
+    <meta property="twitter:description" content="Generate photorealistic images and digital art from text prompts in seconds. Try ImagiFlow AI for free today.">
+    <meta property="twitter:image" content="assets/cyberpunk.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <header class="header">
+        <div class="container navbar-container">
+            <a href="#" class="logo" id="nav-logo">
+                <div class="logo-icon-wrapper">
+                    <i class="fa-solid fa-wand-magic-sparkles logo-icon"></i>
+                </div>
+                <span class="logo-text">Imagi<span>Flow</span></span>
+            </a>
+            
+            <nav class="nav-menu" id="nav-menu">
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#playground" class="nav-link">Playground</a>
+                <a href="#showcase" class="nav-link">Showcase</a>
+                <a href="#pricing" class="nav-link">Pricing</a>
+                <a href="#faq" class="nav-link">FAQ</a>
+            </nav>
+            
+            <div class="nav-actions">
+                <a href="#pricing" class="btn btn-secondary">Sign In</a>
+                <a href="#playground" class="btn btn-primary">Generate Free</a>
+                <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-bg-glow"></div>
+            <div class="container hero-container">
+                <div class="hero-badge animate-fade-in">
+                    <span class="badge-icon">✨</span>
+                    <span class="badge-text">Introducing ImagiFlow v2.0 Engine</span>
+                </div>
+                
+                <h1 class="hero-title animate-slide-up">
+                    Transform Words into <br>
+                    <span class="gradient-text">Visual Masterpieces</span>
+                </h1>
+                
+                <p class="hero-subtitle animate-slide-up-delay">
+                    The ultimate AI image generation platform for creators, designers, and developers. Create stunning, photorealistic visuals and digital art in under 3 seconds.
+                </p>
+                
+                <div class="hero-cta-group animate-slide-up-delay-2">
+                    <a href="#playground" class="btn btn-primary btn-lg btn-glow">
+                        <i class="fa-solid fa-bolt"></i> Start Generating Free
+                    </a>
+                    <a href="#showcase" class="btn btn-outline btn-lg">
+                        <i class="fa-solid fa-circle-play"></i> Explore Gallery
+                    </a>
+                </div>
+                
+                <!-- Hero Mockup Display -->
+                <div class="hero-mockup animate-scale-up">
+                    <div class="mockup-header">
+                        <div class="mockup-dots">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                        </div>
+                        <div class="mockup-title-bar">imagiflow-app.v2</div>
+                    </div>
+                    <div class="mockup-content">
+                        <div class="mockup-sidebar">
+                            <div class="sidebar-item active"><i class="fa-solid fa-image"></i></div>
+                            <div class="sidebar-item"><i class="fa-solid fa-wand-magic"></i></div>
+                            <div class="sidebar-item"><i class="fa-solid fa-sliders"></i></div>
+                            <div class="sidebar-item"><i class="fa-solid fa-folder-open"></i></div>
+                        </div>
+                        <div class="mockup-main">
+                            <div class="mockup-input-area">
+                                <div class="mockup-prompt-wrapper">
+                                    <i class="fa-solid fa-terminal prompt-icon"></i>
+                                    <div class="mockup-typing" id="hero-typing-prompt"></div>
+                                </div>
+                                <button class="btn btn-primary btn-sm disabled-btn"><i class="fa-solid fa-wand-magic-sparkles"></i> Generate</button>
+                            </div>
+                            <div class="mockup-preview-window">
+                                <img src="assets/cyberpunk.png" alt="Generated Cyberpunk Cityscape" class="mockup-image" id="hero-showcase-image">
+                                <div class="mockup-overlay">
+                                    <span class="prompt-pill">Prompt Active: 8K Cyberpunk street, neon neon neon...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats-section">
+            <div class="container grid-4">
+                <div class="stat-card">
+                    <h3 class="stat-num" id="stat-images">15M+</h3>
+                    <p class="stat-label">Images Generated</p>
+                </div>
+                <div class="stat-card">
+                    <h3 class="stat-num" id="stat-users">600K+</h3>
+                    <p class="stat-label">Active Creators</p>
+                </div>
+                <div class="stat-card">
+                    <h3 class="stat-num">2.4s</h3>
+                    <p class="stat-label">Average Gen Time</p>
+                </div>
+                <div class="stat-card">
+                    <h3 class="stat-num">99.9%</h3>
+                    <p class="stat-label">GPU Cluster Uptime</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="features-section">
+            <div class="container text-center section-header">
+                <h2 class="section-title">Designed for Next-Gen Creators</h2>
+                <p class="section-subtitle">Supercharge your creative workflow with state-of-the-art tools and features built into one unified interface.</p>
+            </div>
+            
+            <div class="container grid-3">
+                <!-- Feature Card 1 -->
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper purple">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+                    <h3 class="feature-title">Advanced Latent Diffusion</h3>
+                    <p class="feature-text">Our proprietary version 2.0 engine creates unparalleled skin textures, light diffusion, and precise text rendering inside generated images.</p>
+                </div>
+                
+                <!-- Feature Card 2 -->
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper blue">
+                        <i class="fa-solid fa-sliders"></i>
+                    </div>
+                    <h3 class="feature-title">Style Weights & Seeds</h3>
+                    <p class="feature-text">Control every detail. Pin seeds, lock styles, adjust aspect ratios, and tweak prompt weights to achieve consistent results for branding.</p>
+                </div>
+                
+                <!-- Feature Card 3 -->
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper cyan">
+                        <i class="fa-solid fa-expand"></i>
+                    </div>
+                    <h3 class="feature-title">Upscale to 8K & Outpaint</h3>
+                    <p class="feature-text">Enlarge your creations using our AI neural upscaler with zero loss in fidelity, or extend the canvas in any direction with intelligent outpainting.</p>
+                </div>
+                
+                <!-- Feature Card 4 -->
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper pink">
+                        <i class="fa-solid fa-code"></i>
+                    </div>
+                    <h3 class="feature-title">Developer APIs</h3>
+                    <p class="feature-text">Integrate image generation into your own applications with our ultra-low latency API. Scale dynamically from 10 to 10M requests daily.</p>
+                </div>
+                
+                <!-- Feature Card 5 -->
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper orange">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <h3 class="feature-title">Team Workspaces</h3>
+                    <p class="feature-text">Collaborate with your team in real time. Share prompts, build collaborative assets libraries, and centralize billing under one workspace.</p>
+                </div>
+                
+                <!-- Feature Card 6 -->
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper green">
+                        <i class="fa-solid fa-copyright"></i>
+                    </div>
+                    <h3 class="feature-title">Commercial Usage Rights</h3>
+                    <p class="feature-text">Everything you generate is 100% yours. All assets come with complete commercial licensing rights for print, digital, or broadcast media.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Playground -->
+        <section id="playground" class="playground-section">
+            <div class="container text-center section-header">
+                <h2 class="section-title">Test the Magic</h2>
+                <p class="section-subtitle">Experience the raw generation speed of ImagiFlow. Select a prompt style preset below or write your own, then hit generate.</p>
+            </div>
+            
+            <div class="container playground-container">
+                <div class="playground-panel">
+                    <!-- Left: Control Panel -->
+                    <div class="playground-controls">
+                        <h3 class="panel-subtitle">Configure Generation</h3>
+                        
+                        <div class="control-group">
+                            <label class="control-label">Select Style Preset</label>
+                            <div class="preset-chips">
+                                <button class="preset-chip active" data-prompt="A premium-quality cyberpunk street scene, glowing neon signage in purple and cyan, holograms, wet asphalt with rain reflections, futuristic flying cars, cinematic lighting, ultra-detailed 8k render." data-image="assets/cyberpunk.png">Cyberpunk</button>
+                                <button class="preset-chip" data-prompt="A cosmic fantasy landscape, giant bioluminescent mushrooms and trees, starry night sky with twin moons, glowing purple river, high fantasy digital art, ultra-detailed, Unreal Engine 5 aesthetic." data-image="assets/landscape.png">Cosmic Fantasy</button>
+                                <button class="preset-chip" data-prompt="A cute 3D claymation character, a small fluffy robot with big friendly eyes, sitting on a colorful desk with design tools around, pastel colors, soft studio lighting, octane render, modern UI asset." data-image="assets/character.png">3D Claymation</button>
+                                <button class="preset-chip" data-prompt="A photorealistic close-up portrait of a female astronaut, helmet off, starry reflections in her eyes, sci-fi futuristic spacesuit with intricate glowing panels, cinematic lighting, 8k resolution, award-winning photography." data-image="assets/portrait.png">Sci-fi Portrait</button>
+                            </div>
+                        </div>
+                        
+                        <div class="control-group">
+                            <label class="control-label" for="user-prompt">Custom Prompt</label>
+                            <textarea id="user-prompt" class="prompt-textarea" placeholder="Type your creative vision here..."></textarea>
+                        </div>
+                        
+                        <div class="control-grid-2">
+                            <div class="control-group">
+                                <label class="control-label" for="aspect-ratio">Aspect Ratio</label>
+                                <select id="aspect-ratio" class="select-input">
+                                    <option value="1:1">1:1 Square</option>
+                                    <option value="16:9">16:9 Landscape</option>
+                                    <option value="9:16">9:16 Portrait</option>
+                                    <option value="4:3">4:3 Photo</option>
+                                </select>
+                            </div>
+                            <div class="control-group">
+                                <label class="control-label" for="guidance-scale">Guidance Scale (CFG)</label>
+                                <div class="slider-wrapper">
+                                    <input type="range" id="guidance-scale" min="1" max="20" value="7.5" step="0.5" class="slider-input">
+                                    <span class="slider-val" id="guidance-val">7.5</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button id="generate-btn" class="btn btn-primary btn-block btn-lg btn-glow">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> Generate Image
+                        </button>
+                    </div>
+                    
+                    <!-- Right: Preview Display -->
+                    <div class="playground-display">
+                        <div class="display-canvas" id="canvas-container">
+                            <!-- Generation Success State (initial) -->
+                            <img src="assets/cyberpunk.png" alt="AI Generated Output" id="display-image" class="display-image visible">
+                            
+                            <!-- Generation Progress Overlay -->
+                            <div class="progress-overlay" id="progress-overlay">
+                                <div class="progress-spinner-container">
+                                    <svg class="spinner-svg" viewBox="0 0 100 100">
+                                        <circle class="spinner-track" cx="50" cy="50" r="45"></circle>
+                                        <circle class="spinner-fill" id="spinner-fill" cx="50" cy="50" r="45"></circle>
+                                    </svg>
+                                    <div class="progress-percent" id="progress-percent">0%</div>
+                                </div>
+                                <div class="progress-status" id="progress-status">Initializing GPU pipeline...</div>
+                            </div>
+                            
+                            <div class="canvas-hint">
+                                <span id="active-prompt-pill"><i class="fa-solid fa-sparkles"></i> Preset: Cyberpunk City</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery / Showcase Section -->
+        <section id="showcase" class="showcase-section">
+            <div class="container text-center section-header">
+                <h2 class="section-title">Community Showcases</h2>
+                <p class="section-subtitle">Be inspired by what our community is creating. Click categories to filter, or hover over images to copy prompts.</p>
+            </div>
+            
+            <div class="container">
+                <!-- Filters -->
+                <div class="gallery-filters">
+                    <button class="filter-btn active" data-filter="all">All Styles</button>
+                    <button class="filter-btn" data-filter="photorealistic">Photorealistic</button>
+                    <button class="filter-btn" data-filter="landscape">Landscapes</button>
+                    <button class="filter-btn" data-filter="digital-art">Digital Art</button>
+                    <button class="filter-btn" data-filter="3d-renders">3D Renders</button>
+                </div>
+                
+                <!-- Grid -->
+                <div class="gallery-grid">
+                    <!-- Card 1 -->
+                    <div class="gallery-card" data-category="digital-art">
+                        <div class="gallery-img-wrapper">
+                            <img src="assets/cyberpunk.png" alt="Cyberpunk Cityscape" class="gallery-img">
+                            <div class="gallery-hover-overlay">
+                                <span class="gallery-tag">Digital Art</span>
+                                <p class="gallery-prompt">"A premium-quality cyberpunk street scene, glowing neon signage in purple and cyan, holograms, wet asphalt with rain..."</p>
+                                <button class="copy-prompt-btn" data-copy="A premium-quality cyberpunk street scene, glowing neon signage in purple and cyan, holograms, wet asphalt with rain reflections, futuristic flying cars, cinematic lighting, ultra-detailed 8k render.">
+                                    <i class="fa-regular fa-copy"></i> Copy Prompt
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Card 2 -->
+                    <div class="gallery-card" data-category="landscape">
+                        <div class="gallery-img-wrapper">
+                            <img src="assets/landscape.png" alt="Cosmic Fantasy River" class="gallery-img">
+                            <div class="gallery-hover-overlay">
+                                <span class="gallery-tag">Landscapes</span>
+                                <p class="gallery-prompt">"A cosmic fantasy landscape, giant bioluminescent mushrooms and trees, starry night sky with twin moons, glowing purple river..."</p>
+                                <button class="copy-prompt-btn" data-copy="A cosmic fantasy landscape, giant bioluminescent mushrooms and trees, starry night sky with twin moons, glowing purple river, high fantasy digital art, ultra-detailed, Unreal Engine 5 aesthetic.">
+                                    <i class="fa-regular fa-copy"></i> Copy Prompt
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Card 3 -->
+                    <div class="gallery-card" data-category="3d-renders">
+                        <div class="gallery-img-wrapper">
+                            <img src="assets/character.png" alt="3D Cute Fluffy Robot" class="gallery-img">
+                            <div class="gallery-hover-overlay">
+                                <span class="gallery-tag">3D Renders</span>
+                                <p class="gallery-prompt">"A cute 3D claymation character, a small fluffy robot with big friendly eyes, sitting on a colorful desk with design tools..."</p>
+                                <button class="copy-prompt-btn" data-copy="A cute 3D claymation character, a small fluffy robot with big friendly eyes, sitting on a colorful desk with design tools around, pastel colors, soft studio lighting, octane render, modern UI asset.">
+                                    <i class="fa-regular fa-copy"></i> Copy Prompt
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Card 4 -->
+                    <div class="gallery-card" data-category="photorealistic">
+                        <div class="gallery-img-wrapper">
+                            <img src="assets/portrait.png" alt="Sci-fi Astronaut Portrait" class="gallery-img">
+                            <div class="gallery-hover-overlay">
+                                <span class="gallery-tag">Photorealistic</span>
+                                <p class="gallery-prompt">"A photorealistic close-up portrait of a female astronaut, helmet off, starry reflections in her eyes, spacesuit glowing panels..."</p>
+                                <button class="copy-prompt-btn" data-copy="A photorealistic close-up portrait of a female astronaut, helmet off, starry reflections in her eyes, sci-fi futuristic spacesuit with intricate glowing panels, cinematic lighting, 8k resolution, award-winning photography.">
+                                    <i class="fa-regular fa-copy"></i> Copy Prompt
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section id="pricing" class="pricing-section">
+            <div class="container text-center section-header">
+                <h2 class="section-title">Flexible Plans for Every Creator</h2>
+                <p class="section-subtitle">Start for free and scale as you grow. Switch plans or cancel anytime.</p>
+                
+                <!-- Toggle Switch -->
+                <div class="pricing-toggle-wrapper">
+                    <span class="toggle-label active" id="monthly-label">Monthly</span>
+                    <button class="toggle-switch" id="pricing-toggle" aria-label="Toggle annual pricing">
+                        <span class="toggle-slider"></span>
+                    </button>
+                    <span class="toggle-label" id="yearly-label">Yearly <span class="discount-badge">Save 20%</span></span>
+                </div>
+            </div>
+            
+            <div class="container pricing-grid">
+                <!-- Tier 1: Hobby -->
+                <div class="pricing-card">
+                    <div class="card-glow red-glow"></div>
+                    <div class="pricing-header">
+                        <h3 class="tier-name">Hobby</h3>
+                        <p class="tier-desc">Perfect for testing and personal side projects.</p>
+                        <div class="price-container">
+                            <span class="currency">$</span>
+                            <span class="price-val" id="price-hobby">0</span>
+                            <span class="billing-period">/mo</span>
+                        </div>
+                    </div>
+                    <ul class="tier-features">
+                        <li><i class="fa-solid fa-check"></i> 50 standard generations / month</li>
+                        <li><i class="fa-solid fa-check"></i> Standard resolution export (1024px)</li>
+                        <li><i class="fa-solid fa-check"></i> Full prompt history dashboard</li>
+                        <li class="disabled"><i class="fa-solid fa-xmark"></i> Super-resolution 8K upscaling</li>
+                        <li class="disabled"><i class="fa-solid fa-xmark"></i> Dedicated GPU speeds</li>
+                        <li class="disabled"><i class="fa-solid fa-xmark"></i> Commercial usage rights</li>
+                    </ul>
+                    <a href="#playground" class="btn btn-outline btn-block">Get Started Free</a>
+                </div>
+                
+                <!-- Tier 2: Creator Pro (Most Popular) -->
+                <div class="pricing-card popular">
+                    <div class="popular-tag">MOST POPULAR</div>
+                    <div class="card-glow purple-glow"></div>
+                    <div class="pricing-header">
+                        <h3 class="tier-name">Creator Pro</h3>
+                        <p class="tier-desc">For professional designers, artists, and marketers.</p>
+                        <div class="price-container">
+                            <span class="currency">$</span>
+                            <span class="price-val" id="price-pro">29</span>
+                            <span class="billing-period" id="billing-pro">/mo</span>
+                        </div>
+                    </div>
+                    <ul class="tier-features">
+                        <li><i class="fa-solid fa-check"></i> <strong>Unlimited</strong> standard generations</li>
+                        <li><i class="fa-solid fa-check"></i> 500 fast generations credits / month</li>
+                        <li><i class="fa-solid fa-check"></i> Unlimited upscales to 4K & 8K</li>
+                        <li><i class="fa-solid fa-check"></i> Advanced editing (Outpaint & Inpaint)</li>
+                        <li><i class="fa-solid fa-check"></i> Commercial usage rights</li>
+                        <li><i class="fa-solid fa-check"></i> Early access to ImagiFlow v3.0 Beta</li>
+                    </ul>
+                    <a href="#playground" class="btn btn-primary btn-block btn-glow">Start Pro Free Trial</a>
+                </div>
+                
+                <!-- Tier 3: Studio Enterprise -->
+                <div class="pricing-card">
+                    <div class="card-glow cyan-glow"></div>
+                    <div class="pricing-header">
+                        <h3 class="tier-name">Studio</h3>
+                        <p class="tier-desc">Custom GPU resources and dedicated APIs for teams.</p>
+                        <div class="price-container">
+                            <span class="currency">$</span>
+                            <span class="price-val" id="price-studio">99</span>
+                            <span class="billing-period" id="billing-studio">/mo</span>
+                        </div>
+                    </div>
+                    <ul class="tier-features">
+                        <li><i class="fa-solid fa-check"></i> <strong>Everything in Creator Pro</strong></li>
+                        <li><i class="fa-solid fa-check"></i> 2,000 fast generations credits</li>
+                        <li><i class="fa-solid fa-check"></i> Unlimited team seats & shared canvas</li>
+                        <li><i class="fa-solid fa-check"></i> Ultra-low latency API access</li>
+                        <li><i class="fa-solid fa-check"></i> Dedicated priority customer support</li>
+                        <li><i class="fa-solid fa-check"></i> Custom model fine-tuning & uploads</li>
+                    </ul>
+                    <a href="#playground" class="btn btn-outline btn-block">Contact Sales</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="faq-section">
+            <div class="container text-center section-header">
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                <p class="section-subtitle">Everything you need to know about the ImagiFlow platform.</p>
+            </div>
+            
+            <div class="container faq-container">
+                <!-- FAQ Item 1 -->
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">
+                        <span>How does the image generator mock playground work?</span>
+                        <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>The playground above simulates the actual speed and visual output of our AI GPU cluster. Real generation on our actual app dashboard is equally rapid (2-3 seconds per output) and offers dozens of custom neural weights and canvas manipulation tools.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ Item 2 -->
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">
+                        <span>Who owns the copyright of the generated images?</span>
+                        <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>You do! All images generated on our platform under the Creator Pro and Studio plans carry full commercial licensing rights. You can use them in client websites, games, physical merchandise, advertisements, or print media with zero royalties.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ Item 3 -->
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">
+                        <span>What is the difference between standard and fast generations?</span>
+                        <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Standard generations run in our global queue and usually render in 5-10 seconds. Fast generations bypass the queue to utilize dedicated hyper-threaded Nvidia H100 GPU clusters, rendering in 2-3 seconds. Monthly credits reload at the beginning of each billing cycle.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ Item 4 -->
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">
+                        <span>Do you offer API access?</span>
+                        <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Yes, we do! API documentation is available under our Studio pricing tier. Our RESTful API supports asynchronous polling, webhook webhooks, and direct base64 exports. Check out the Developer Console in our dashboard after signing up.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ Item 5 -->
+                <button class="faq-question" aria-expanded="false" style="display:none"></button> <!-- Anti-pattern fix -->
+            </div>
+        </section>
+
+        <!-- Newsletter Section -->
+        <section class="cta-section">
+            <div class="container text-center cta-box">
+                <div class="cta-glow"></div>
+                <h2 class="cta-title">Ready to Bring Your Ideas to Life?</h2>
+                <p class="cta-subtitle">Join over 600,000 creators and start generating assets today. No credit card required.</p>
+                
+                <!-- Newsletter form -->
+                <form id="newsletter-form" class="cta-form">
+                    <div class="input-glow-wrapper">
+                        <input type="email" id="newsletter-email" placeholder="Enter your email address" required class="cta-input">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-lg btn-glow">Get Started Now</button>
+                </form>
+                <div id="newsletter-message" class="newsletter-success-msg"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <div class="logo-icon-wrapper">
+                        <i class="fa-solid fa-wand-magic-sparkles logo-icon"></i>
+                    </div>
+                    <span class="logo-text">Imagi<span>Flow</span></span>
+                </a>
+                <p class="brand-tagline">Building the cognitive palette for digital design. From imagination straight to dynamic canvas.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
+                    <a href="#" aria-label="Github"><i class="fa-brands fa-github"></i></a>
+                    <a href="#" aria-label="Youtube"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links-col">
+                <h4 class="footer-label">Product</h4>
+                <a href="#features">Features</a>
+                <a href="#playground">Playground</a>
+                <a href="#showcase">Gallery Showcase</a>
+                <a href="#pricing">Pricing Plans</a>
+                <a href="#">Release Notes</a>
+            </div>
+            
+            <div class="footer-links-col">
+                <h4 class="footer-label">Developers</h4>
+                <a href="#">API Documentation</a>
+                <a href="#">SDK Libraries</a>
+                <a href="#">System Status</a>
+                <a href="#">Developer Forum</a>
+                <a href="#">Integrations</a>
+            </div>
+            
+            <div class="footer-links-col">
+                <h4 class="footer-label">Resources</h4>
+                <a href="#">AI Prompt Guide</a>
+                <a href="#">SaaS Case Studies</a>
+                <a href="#">Help Center</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div>
+        
+        <div class="container footer-bottom">
+            <p>&copy; 2026 ImagiFlow AI Inc. All rights reserved. Crafted for creative minds.</p>
+            <div class="footer-bottom-links">
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+                <a href="#">Cookies</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Clipboard Alert Toast -->
+    <div id="toast" class="toast">
+        <i class="fa-solid fa-circle-check"></i> <span id="toast-text">Prompt copied to clipboard!</span>
+    </div>
+
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
